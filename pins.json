@@ -3,7 +3,7 @@
     "owner": "NixOS",
     "repo": "nixpkgs",
     "branch": "nixpkgs-unstable",
-    "rev": "45f49609d01d61c00baa944df1f6d6521636a2a4",
-    "hash": "sha256-HmYVfKS+wvj2SedMo0pOWz1tvn+CJ0auaCaikcA92jI="
+    "rev": "1a232961fede47dff323960a54595637d2727bc6",
+    "hash": "sha256-+nz/UtMgo5CaPT/XZvcmAL0k1h74u4xc3Wtr+2rSAQs="
   }
 }
