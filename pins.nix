@@ -1,15 +1,14 @@
-# The sources, pinned in pins.json, which update.nix rewrites.
+# The sources, locked in flake.lock, which Dependabot updates.
+let
+  lock = builtins.fromJSON (builtins.readFile ./flake.lock);
+in
 builtins.mapAttrs (
-  _:
-  {
-    owner,
-    repo,
-    rev,
-    hash,
-    ...
-  }:
+  _: node:
+  let
+    inherit (lock.nodes.${node}) locked;
+  in
   builtins.fetchTarball {
-    url = "https://github.com/${owner}/${repo}/archive/${rev}.tar.gz";
-    sha256 = hash;
+    url = "https://github.com/${locked.owner}/${locked.repo}/archive/${locked.rev}.tar.gz";
+    sha256 = locked.narHash;
   }
-) (builtins.fromJSON (builtins.readFile ./pins.json))
+) lock.nodes.${lock.root}.inputs
