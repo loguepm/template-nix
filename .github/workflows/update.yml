@@ -1,0 +1,40 @@
+name: Update
+
+on:
+  schedule:
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  update:
+    name: Update pins
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # dispatch ci.yml
+      contents: write # push the update branch
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      # The token only raises the GitHub API rate limit.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          "$(nix-build update.nix --no-out-link)/bin/update" | tee "$RUNNER_TEMP/body.md"
+      - id: create-pr
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: update-pins
+          delete-branch: true
+          commit-message: "pins: update"
+          title: "pins: update"
+          labels: dependencies
+          body-path: ${{ runner.temp }}/body.md
+      - if: contains(fromJSON('["created", "updated"]'), steps.create-pr.outputs.pull-request-operation)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref update-pins

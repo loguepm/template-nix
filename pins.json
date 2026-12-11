@@ -1,0 +1,9 @@
+{
+  "nixpkgs": {
+    "owner": "NixOS",
+    "repo": "nixpkgs",
+    "branch": "nixpkgs-unstable",
+    "rev": "45f49609d01d61c00baa944df1f6d6521636a2a4",
+    "hash": "sha256-HmYVfKS+wvj2SedMo0pOWz1tvn+CJ0auaCaikcA92jI="
+  }
+}

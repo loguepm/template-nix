@@ -1,0 +1,4 @@
+formatter:
+  type: basic
+  # yamlfmt drops blank lines by default.
+  retain_line_breaks_single: true
